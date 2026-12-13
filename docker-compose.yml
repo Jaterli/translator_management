@@ -17,6 +17,10 @@ services:
       - web_network
     expose:
       - "8000"
+    # Límite de memoria: evita que el backend crezca sin control y llene el swap del droplet.
+    # memswap_limit igual a mem_limit = el contenedor no puede usar swap.
+    mem_limit: 256m
+    memswap_limit: 256m
 
   # Frontend React
   frontend:
